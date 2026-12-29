@@ -1,0 +1,541 @@
+/* ==========================================================
+   PORTFOLIO STYLES
+   1. Tokens   2. Base   3. Header   4. Buttons & icons
+   5. Home     6. About  7. Services 8. Testimonial
+   9. Contact  10. Footer  11. Responsive  12. Accessibility
+   ========================================================== */
+
+
+/* ---------- 1. Tokens ---------- */
+
+:root {
+    color-scheme: dark;
+
+    --ink: #f3ecfb;          /* main text */
+    --ink-soft: #b9a9d1;     /* secondary text */
+    --paper: #120b1c;        /* page background */
+    --tint: #1c1230;         /* cards and alternate sections */
+    --tint-strong: #33204f;  /* borders and soft outlines */
+    --accent: #b672f0;       /* purple for text, icons, outlines */
+    --accent-dark: #9a4fe0;
+    --btn: #7a2fc0;          /* filled buttons (white text) */
+    --btn-hover: #9340dc;
+
+    --font-display: 'Sora', system-ui, sans-serif;
+    --font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+    --radius-sm: 0.8rem;
+    --radius-lg: 2.4rem;
+    --shadow: 0 1.2rem 3rem rgba(0, 0, 0, 0.55);
+    --header-h: 7.2rem;
+}
+
+
+/* ---------- 2. Base ---------- */
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 62.5%; /* 1rem = 10px */
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--header-h);
+}
+
+body {
+    font-family: var(--font-body);
+    font-size: 1.7rem;
+    line-height: 1.7;
+    color: var(--ink);
+    background: var(--paper);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-display);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+}
+
+section {
+    min-height: 100vh;
+    padding: calc(var(--header-h) + 6rem) 9% 6rem;
+}
+
+.heading {
+    font-size: clamp(3.4rem, 5vw, 5rem);
+    margin-bottom: 4rem;
+}
+
+
+/* ---------- 3. Header ---------- */
+
+.header {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 1000;
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+    background: rgba(18, 11, 28, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.1rem solid var(--tint-strong);
+}
+
+.logo {
+    font-family: var(--font-display);
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: var(--accent);
+}
+
+.navbar {
+    display: flex;
+    gap: 3.4rem;
+}
+
+.navbar a {
+    position: relative;
+    font-size: 1.7rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+    transition: color 0.25s ease;
+}
+
+.navbar a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -0.4rem;
+    width: 100%;
+    height: 0.2rem;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
+}
+
+.navbar a:hover {
+    color: var(--accent);
+}
+
+.navbar a:hover::after {
+    transform: scaleX(1);
+}
+
+
+/* ---------- 4. Buttons & icons ---------- */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1.2rem 2.8rem;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #fff;
+    background: var(--btn);
+    border: 0.2rem solid var(--btn);
+    border-radius: 99rem;
+    cursor: pointer;
+    transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.btn:hover {
+    background: var(--btn-hover);
+    border-color: var(--btn-hover);
+    transform: translateY(-0.2rem);
+}
+
+.btn-outline {
+    color: var(--accent);
+    background: transparent;
+    border-color: var(--accent);
+}
+
+.btn-outline:hover {
+    color: #fff;
+}
+
+.social-media {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    margin: 3rem 0;
+}
+
+.social-media a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 4.6rem;
+    height: 4.6rem;
+    font-size: 2.1rem;
+    color: var(--accent);
+    border: 0.2rem solid var(--accent);
+    border-radius: 50%;
+    transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.social-media a:hover {
+    color: #fff;
+    background: var(--btn);
+    border-color: var(--btn);
+    transform: translateY(-0.3rem);
+}
+
+
+/* ---------- 5. Home ---------- */
+
+.home {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6rem;
+    background: linear-gradient(160deg, var(--tint) 0%, var(--paper) 70%);
+}
+
+.home-content {
+    max-width: 62rem;
+}
+
+.intro {
+    font-size: 2.2rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+}
+
+.home-content h1 {
+    font-size: clamp(4.4rem, 6.5vw, 7.2rem);
+    font-weight: 800;
+    margin: 0.4rem 0 1rem;
+}
+
+.role {
+    font-size: clamp(2.4rem, 3vw, 3.4rem);
+    font-weight: 600;
+    margin-bottom: 2.4rem;
+}
+
+.multiple-text {
+    display: inline-block;
+    color: var(--accent);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.multiple-text.is-swapping {
+    opacity: 0;
+    transform: translateY(0.8rem);
+}
+
+.lead {
+    max-width: 56rem;
+    color: var(--ink-soft);
+}
+
+.home-img img {
+    width: clamp(28rem, 32vw, 42rem);
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 0.6rem solid var(--paper);
+    box-shadow: 0 0 0 0.2rem var(--accent), var(--shadow);
+    animation: float 5s ease-in-out infinite;
+}
+
+@keyframes float {
+    50% { transform: translateY(-1.6rem); }
+}
+
+
+/* ---------- 6. About ---------- */
+
+.about {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7rem;
+    background: var(--tint);
+}
+
+.about-img img {
+    width: clamp(28rem, 32vw, 42rem);
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+    box-shadow: 1.4rem 1.4rem 0 var(--tint-strong), var(--shadow);
+}
+
+.about-content {
+    max-width: 58rem;
+}
+
+.about-content .heading {
+    margin-bottom: 1.6rem;
+}
+
+.about-content h3 {
+    font-size: 2.6rem;
+    color: var(--accent);
+}
+
+.about-content p {
+    margin: 2rem 0 3rem;
+    color: var(--ink-soft);
+}
+
+
+/* ---------- 7. Services ---------- */
+
+.services .heading {
+    text-align: center;
+}
+
+.services-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.4rem;
+}
+
+.services-box {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.2rem;
+    padding: 3.4rem 3rem;
+    background: var(--tint);
+    border: 0.1rem solid var(--tint-strong);
+    border-radius: var(--radius-lg);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.services-box:hover {
+    transform: translateY(-0.6rem);
+    box-shadow: var(--shadow);
+}
+
+.services-box i {
+    display: grid;
+    place-items: center;
+    width: 6.4rem;
+    height: 6.4rem;
+    font-size: 2.8rem;
+    color: #fff;
+    background: var(--btn);
+    border-radius: var(--radius-sm);
+}
+
+.services-box h3 {
+    font-size: 2.4rem;
+    margin-top: 0.8rem;
+}
+
+.services-box p {
+    flex: 1;
+    color: var(--ink-soft);
+}
+
+.services-box .btn {
+    margin-top: 1rem;
+    padding: 0.9rem 2.2rem;
+    font-size: 1.5rem;
+}
+
+
+/* ---------- 8. Testimonial ---------- */
+
+.testimonial {
+    min-height: 60vh;
+}
+
+.testimonial .heading {
+    text-align: center;
+}
+
+.testimonial-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.4rem;
+}
+
+.testimonial-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.2rem;
+    padding: 3.4rem 3rem;
+    text-align: center;
+    background: var(--tint);
+    border: 0.1rem solid var(--tint-strong);
+    border-radius: var(--radius-lg);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.testimonial-box:hover {
+    transform: translateY(-0.6rem);
+    box-shadow: var(--shadow);
+}
+
+.testimonial-box img {
+    width: 11rem;
+    height: 11rem;
+    object-fit: cover;
+    object-position: center 20%;
+    border-radius: 50%;
+    border: 0.4rem solid var(--paper);
+    box-shadow: 0 0 0 0.2rem var(--accent);
+}
+
+.testimonial-box i {
+    font-size: 2.8rem;
+    color: var(--accent);
+}
+
+.testimonial-box p {
+    flex: 1;
+    color: var(--ink-soft);
+}
+
+.testimonial-box h3 {
+    font-size: 2rem;
+}
+
+.role-label {
+    font-size: 1.5rem;
+    color: var(--accent);
+}
+
+
+/* ---------- 9. Contact ---------- */
+
+.contact {
+    min-height: 50vh;
+    text-align: center;
+}
+
+.contact-text {
+    max-width: 52rem;
+    margin: 0 auto;
+    color: var(--ink-soft);
+}
+
+.contact .social-media {
+    justify-content: center;
+}
+
+
+/* ---------- 10. Footer ---------- */
+
+.footer {
+    padding: 2.4rem 5%;
+    font-size: 1.5rem;
+    text-align: center;
+    color: var(--ink-soft);
+    background: #0b0613;
+    border-top: 0.1rem solid var(--tint-strong);
+}
+
+
+/* ---------- 11. Responsive ---------- */
+
+@media (max-width: 1024px) {
+    .services-container,
+    .testimonial-container {
+        grid-template-columns: 1fr;
+        max-width: 50rem;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 768px) {
+    :root {
+        --header-h: 11rem;
+    }
+
+    .header {
+        flex-direction: column;
+        justify-content: center;
+        gap: 0.8rem;
+    }
+
+    .logo {
+        font-size: 2.1rem;
+    }
+
+    .navbar {
+        gap: 1.8rem;
+    }
+
+    .navbar a {
+        font-size: 1.5rem;
+    }
+
+    .home,
+    .about {
+        flex-direction: column;
+        gap: 4rem;
+        text-align: center;
+    }
+
+    /* Photo first on phones */
+    .home-img {
+        order: -1;
+    }
+
+    .home-img img,
+    .about-img img {
+        width: 68vw;
+        max-width: 32rem;
+    }
+
+    .lead,
+    .about-content p {
+        margin-inline: auto;
+    }
+
+    .social-media {
+        justify-content: center;
+    }
+
+    .quote {
+        padding: 2.8rem 2rem;
+    }
+}
+
+
+/* ---------- 12. Accessibility ---------- */
+
+a:focus-visible,
+.btn:focus-visible {
+    outline: 0.3rem solid var(--accent);
+    outline-offset: 0.3rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
